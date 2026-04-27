@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transiciones CSS - Ejemplos Visuales</title>
+  <style>
+    /* Estilos generales */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+    h1 { text-align: center; color: #333; margin-bottom: 30px; }
+    h2 { color: #2c3e50; margin: 30px 0 15px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+    h3 { color: #555; margin: 20px 0 10px; font-size: 1.1em; }
+    
+    .ejemplo {
+      background: white;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .demo-box {
+      width: 100px;
+      height: 60px;
+      background: #3498db;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    
+    /* Transiciones específicas */
+    .trans-color { transition: background 0.3s ease; }
+    .trans-color:hover { background: #e74c3c; }
+    
+    .trans-transform { transition: transform 0.3s ease; }
+    .trans-transform:hover { transform: scale(1.1) rotate(5deg); }
+    
+    .trans-all { transition: all 0.3s ease; }
+    .trans-all:hover { background: #9b59b6; transform: translateY(-10px); }
+    
+    .trans-delay { transition: all 0.3s ease 1s; }
+    .trans-delay:hover { background: #27ae60; }
+    
+    .trans-linear { transition: all 0.3s linear; }
+    .trans-linear:hover { background: #e67e22; }
+    
+    .trans-ease-in { transition: all 0.3s ease-in; }
+    .trans-ease-in:hover { background: #1abc9c; }
+    
+    .trans-ease-out { transition: all 0.3s ease-out; }
+    .trans-ease-out:hover { background: #f39c12; }
+    
+    .trans-ease-in-out { transition: all 0.3s ease-in-out; }
+    .trans-ease-in-out:hover { background: #8e44ad; }
+    
+    /* Card hover */
+    .card {
+      width: 200px;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    
+    /* Input */
+    .input-demo {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      width: 200px;
+    }
+    .input-demo:focus {
+      border-color: #3498db;
+      box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+      outline: none;
+    }
+    
+    /* Menú */
+    .menu-item {
+      display: inline-block;
+      padding: 10px 20px;
+      color: #333;
+      text-decoration: none;
+      transition: color 0.2s, padding-left 0.2s;
+      cursor: pointer;
+    }
+    .menu-item:hover {
+      color: #3498db;
+      padding-left: 15px;
+    }
+    
+    code {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 Transiciones CSS - Guía Visual</h1>
+
+  <h2>1. Sintaxis Básica</h2>
+  <div class="ejemplo">
+    <p><code>transition: propiedad duración función-tiempo delay;</code></p>
+    <p style="margin-top:10px; font-size:0.9em; color:#666;">Pasa el mouse sobre las cajas para ver las transiciones</p>
+  </div>
+
+  <h2>2. Transición de Color</h2>
+  <div class="ejemplo">
+    <div class="demo-box trans-color">Hover me</div>
+    <p><code>transition: color 0.3s ease;</code></p>
+  </div>
+
+  <h2>3. Transición de Transform</h2>
+  <div class="ejemplo">
+    <div class="demo-box trans-transform">Hover me</div>
+    <p><code>transition: transform 0.3s ease;</code></p>
+  </div>
+
+  <h2>4. Transición "all"</h2>
+  <div class="ejemplo">
+    <div class="demo-box trans-all">Hover me</div>
+    <p><code>transition: all 0.3s ease;</code></p>
+  </div>
+
+  <h2>5. Timing Functions</h2>
+  <div class="ejemplo">
+    <h3>ease (inicio lento, rápido medio, lento final)</h3>
+    <div class="demo-box trans-ease-in-out" style="display:inline-block; margin-right:10px;">ease</div>
+    <h3>linear (velocidad constante)</h3>
+    <div class="demo-box trans-linear" style="display:inline-block; margin-right:10px;">linear</div>
+    <h3>ease-in (inicio lento)</h3>
+    <div class="demo-box trans-ease-in" style="display:inline-block; margin-right:10px;">ease-in</div>
+    <h3>ease-out (final lento)</h3>
+    <div class="demo-box trans-ease-out" style="display:inline-block;">ease-out</div>
+  </div>
+
+  <h2>6. Delay (Retraso)</h2>
+  <div class="ejemplo">
+    <div class="demo-box trans-delay">Espera 1s</div>
+    <p><code>transition: all 0.3s ease 1s;</code></p>
+  </div>
+
+  <h2>7. Ejemplo: Card con Hover</h2>
+  <div class="ejemplo">
+    <div class="card">
+      <h4>Tarjeta</h4>
+      <p>Pasa el mouse para ver el efecto</p>
+    </div>
+  </div>
+
+  <h2>8. Ejemplo: Input con Focus</h2>
+  <div class="ejemplo">
+    <input type="text" class="input-demo" placeholder="Escribe aquí...">
+  </div>
+
+  <h2>9. Ejemplo: Menú con Transición</h2>
+  <div class="ejemplo">
+    <span class="menu-item">Inicio</span>
+    <span class="menu-item">Nosotros</span>
+    <span class="menu-item">Servicios</span>
+  </div>
+
+  <h2>📋 Resumen</h2>
+  <div class="ejemplo">
+    <table style="width:100%; border-collapse:collapse;">
+      <tr style="background:#3498db; color:white;">
+        <th style="padding:10px; text-align:left;">Propiedad</th>
+        <th style="padding:10px; text-align:left;">Descripción</th>
+        <th style="padding:10px; text-align:left;">Ejemplo</th>
+      </tr>
+      <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:10px;"><code>transition</code></td>
+        <td style="padding:10px;">Shorthand para todas</td>
+        <td style="padding:10px;"><code>transition: all 0.3s ease;</code></td>
+      </tr>
+      <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:10px;"><code>transition-property</code></td>
+        <td style="padding:10px;">Qué propiedad animar</td>
+        <td style="padding:10px;"><code>color, transform, all</code></td>
+      </tr>
+      <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:10px;"><code>transition-duration</code></td>
+        <td style="padding:10px;">Tiempo de duración</td>
+        <td style="padding:10px;"><code>0.3s, 300ms</code></td>
+      </tr>
+      <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:10px;"><code>transition-timing-function</code></td>
+        <td style="padding:10px;">Curva de velocidad</td>
+        <td style="padding:10px;"><code>ease, linear, cubic-bezier</code></td>
+      </tr>
+      <tr>
+        <td style="padding:10px;"><code>transition-delay</code></td>
+        <td style="padding:10px;">Retraso antes de iniciar</td>
+        <td style="padding:10px;"><code>1s, 500ms</code></td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+details {
+    background-color: black;
+    color: antiquewhite;
+    padding: 10px 20px 1px 20px;
+    border-radius: 5px;
+    max-width: 400px;
+    margin: 1rem auto;
+}
+
+details:open {
+    background-color: rgba(0, 0, 0, 0.679);
+
+}
+
+summary {
+
+    padding-bottom: 10px;
+    border-bottom-right-radius: 3px;
+}
+
+
+

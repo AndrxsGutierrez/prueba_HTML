@@ -1,0 +1,610 @@
+/* ESTILOS BÁSICOS PARA HTML SEMÁNTICO */
+
+/* Reset universal: elimina márgenes y paddings por defecto */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;  /* border-box: el ancho incluye padding y border */
+}
+
+/* Estilos base del body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+/* NAV */
+nav {
+    background-color: #2c3e50;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+nav a:hover {
+    background-color: #34495e;
+}
+
+/* MAIN */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* SECTIONS */
+section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+section h2 {
+    color: #2c3e50;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+section h3 {
+    color: #764ba2;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+/* ARTICLES */
+article {
+    background: #f8f9fa;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-left: 4px solid #667eea;
+    border-radius: 5px;
+}
+
+/* ASIDE */
+aside {
+    background: #fff3cd;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid #ffc107;
+}
+
+/* LISTAS */
+ul, ol {
+    margin-left: 30px;
+    margin-bottom: 15px;
+}
+
+ul li, ol li {
+    padding: 8px;
+}
+
+ul li img {
+    vertical-align: middle;
+    margin-right: 10px;
+    border-radius: 5px;
+}
+
+dl {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+dt {
+    font-weight: bold;
+    color: #667eea;
+    margin-top: 10px;
+}
+
+dd {
+    margin-left: 20px;
+    margin-bottom: 10px;
+}
+
+/* FORMULARIOS */
+form {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+label {
+    display: inline-block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+/* Inputs: selectores de atributo para diferentes tipos */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="url"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="color"],
+input[type="range"],
+input[type="file"],
+textarea,
+select {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* :focus: estado cuando el campo está activo */
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* FIELDSET y LEGEND */
+fieldset {
+    border: 2px solid #667eea;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+legend {
+    font-weight: bold;
+    color: #667eea;
+    padding: 0 10px;
+}
+
+/* Checkbox y radio: ancho automático */
+input[type="checkbox"], 
+input[type="radio"] {
+    width: auto;
+    margin-right: 5px;
+}
+
+/* BOTONES */
+button, 
+input[type="submit"],
+input[type="reset"],
+input[type="button"] {
+    background: #667eea;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    transition: background 0.3s;
+}
+
+button:hover, 
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+input[type="button"]:hover {
+    background: #764ba2;
+}
+
+input[type="image"] {
+    cursor: pointer;
+}
+
+/* MULTIMEDIA */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+figure {
+    margin: 20px 0;
+    text-align: center;
+}
+
+figcaption {
+    font-style: italic;
+    color: #666;
+    margin-top: 10px;
+}
+
+audio, video {
+    width: 100%;
+    max-width: 500px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+/* TABLAS */
+table {
+    width: 100%;
+    border-collapse: collapse;  /* Elimina espacio entre celdas */
+    margin: 20px 0;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+th {
+    background: #667eea;
+    color: white;
+}
+
+/* Bordes redondeados en tablas */
+thead tr:first-child th:first-child {
+    border-top-left-radius: 10px;
+}
+
+thead tr:first-child th:last-child {
+    border-top-right-radius: 10px;
+}
+
+/* Filas alternas (efecto zebra) */
+tbody tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+/* Hover en filas */
+tbody tr:hover {
+    background: #e8f4f8;
+}
+
+tfoot {
+    background: #764ba2;
+    color: white;
+}
+
+caption {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+/* ELEMENTOS DE TEXTO */
+h1, h2, h3, h4, h5, h6 {
+    margin: 15px 0;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+blockquote {
+    background: #f8f9fa;
+    border-left: 4px solid #667eea;
+    padding: 15px 20px;
+    margin: 20px 0;
+    font-style: italic;
+}
+
+/* Código: fondo oscuro para pre, claro para code */
+pre {
+    background: #2c3e50;
+    color: #a8ff60;
+    padding: 15px;
+    border-radius: 5px;
+    overflow-x: auto;
+    font-family: 'Courier New', monospace;
+}
+
+code {
+    background: #f4f4f4;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    color: #e74c3c;
+}
+
+hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    margin: 30px 0;
+}
+
+address {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 5px;
+    font-style: normal;
+}
+
+address a {
+    color: #667eea;
+    text-decoration: none;
+}
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="url"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="color"],
+input[type="range"],
+input[type="file"],
+textarea,
+select {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+fieldset {
+    border: 2px solid #667eea;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+legend {
+    font-weight: bold;
+    color: #667eea;
+    padding: 0 10px;
+}
+
+input[type="checkbox"], 
+input[type="radio"] {
+    width: auto;
+    margin-right: 5px;
+}
+
+button, 
+input[type="submit"],
+input[type="reset"],
+input[type="button"] {
+    background: #667eea;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    transition: background 0.3s;
+}
+
+button:hover, 
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+input[type="button"]:hover {
+    background: #764ba2;
+}
+
+input[type="image"] {
+    cursor: pointer;
+}
+
+/* Multimedia */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+figure {
+    margin: 20px 0;
+    text-align: center;
+}
+
+figcaption {
+    font-style: italic;
+    color: #666;
+    margin-top: 10px;
+}
+
+audio, video {
+    width: 100%;
+    max-width: 500px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+th {
+    background: #667eea;
+    color: white;
+}
+
+thead tr:first-child th:first-child {
+    border-top-left-radius: 10px;
+}
+
+thead tr:first-child th:last-child {
+    border-top-right-radius: 10px;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+tbody tr:hover {
+    background: #e8f4f8;
+}
+
+tfoot {
+    background: #764ba2;
+    color: white;
+}
+
+caption {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+/* Texto */
+h1, h2, h3, h4, h5, h6 {
+    margin: 15px 0;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+blockquote {
+    background: #f8f9fa;
+    border-left: 4px solid #667eea;
+    padding: 15px 20px;
+    margin: 20px 0;
+    font-style: italic;
+}
+
+pre {
+    background: #2c3e50;
+    color: #a8ff60;
+    padding: 15px;
+    border-radius: 5px;
+    overflow-x: auto;
+    font-family: 'Courier New', monospace;
+}
+
+code {
+    background: #f4f4f4;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    color: #e74c3c;
+}
+
+hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    margin: 30px 0;
+}
+
+address {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 5px;
+    font-style: normal;
+}
+
+address a {
+    color: #667eea;
+    text-decoration: none;
+}
+
+address a:hover {
+    text-decoration: underline;
+}
+
+/* Links */
+a:not(nav a) {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:not(nav a):hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8em;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    input, textarea, select {
+        max-width: 100%;
+    }
+    
+    table {
+        font-size: 14px;
+    }
+    
+    th, td {
+        padding: 8px;
+    }
+}

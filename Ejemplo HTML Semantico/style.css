@@ -1,0 +1,127 @@
+/* Estilos para el ejemplo de HTML Semántico */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Header: Estilos del encabezado */
+header {
+  background: #2c3e50;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin-bottom: 10px;
+}
+
+/* Nav: Estilos de navegación */
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Main: Contenido principal */
+main {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Section: Secciones temáticas */
+section {
+  margin-bottom: 30px;
+  padding: 15px;
+  border-left: 4px solid #3498db;
+}
+
+section h2 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+/* Article: Artículos independientes */
+article {
+  background: #f9f9f9;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+}
+
+article h3, article h4 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+/* Aside: Contenido lateral */
+aside {
+  background: #ecf0f1;
+  padding: 20px;
+  margin: 20px;
+  border-left: 4px solid #e74c3c;
+}
+
+aside h3 {
+  margin-bottom: 15px;
+}
+
+aside ul {
+  list-style: none;
+}
+
+aside a {
+  color: #3498db;
+  text-decoration: none;
+}
+
+aside a:hover {
+  text-decoration: underline;
+}
+
+/* Footer: Pie de página */
+footer {
+  background: #2c3e50;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+footer nav {
+  margin-top: 10px;
+}
+
+footer nav a {
+  color: #bdc3c7;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+footer nav a:hover {
+  color: white;
+}
+
+/* Time: Para fechas */
+time {
+  color: #7f8c8d;
+  font-size: 0.9em;
+}

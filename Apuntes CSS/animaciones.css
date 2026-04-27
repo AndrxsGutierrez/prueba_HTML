@@ -1,0 +1,210 @@
+/* ==========================================
+   ANIMACIONES CSS - Machete de Estudio
+   ========================================== */
+
+/* --- SINTAXIS BÁSICA --- */
+/* @keyframes nombre { from { estado inicial } to { estado final } } */
+@keyframes miAnimacion {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Con múltiples pasos */
+@keyframes miAnimacion2 {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(100px); }
+  100% { transform: translateX(0); }
+}
+
+/* --- APLICAR ANIMACIÓN --- */
+.elemento-animado {
+  animation: nombre duration timing-function delay iteration-count direction fill-mode;
+}
+
+/* --- PROPIEDADES DE ANIMACIÓN INDIVIDUALES --- */
+.anim-nombre {
+  animation-name: miAnimacion;        /* Nombre del @keyframes */
+}
+.anim-duracion {
+  animation-duration: 2s;            /* Duración total (s o ms) */
+}
+.anim-timing {
+  animation-timing-function: ease;   /* Curva de velocidad */
+}
+.anim-delay {
+  animation-delay: 1s;                /* Retraso antes de iniciar */
+}
+.anim-iteracion {
+  animation-iteration-count: 3;       /* Repeticiones (número o infinite) */
+}
+.anim-direccion {
+  animation-direction: alternate;     /* normal | reverse | alternate | alternate-reverse */
+}
+.anim-fill {
+  animation-fill-mode: forwards;     /* forwards | backwards | both */
+}
+.anim-play {
+  animation-play-state: running;      /* running | paused */
+}
+
+/* --- SHORTHAND (todo en una línea) --- */
+.shorthand {
+  animation: miAnimacion 2s ease-in-out 0s 3 alternate forwards;
+}
+
+/* --- TIMING FUNCTIONS PARA ANIMACIONES --- */
+.tf-ease { animation-timing-function: ease; }
+.tf-linear { animation-timing-function: linear; }
+.tf-ease-in { animation-timing-function: ease-in; }
+.tf-ease-out { animation-timing-function: ease-out; }
+.tf-ease-in-out { animation-timing-function: ease-in-out; }
+.tf-steps { animation-timing-function: steps(5); }
+.tf-cubic { animation-timing-function: cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+
+/* --- ITERATION COUNT --- */
+.iter-1 { animation-iteration-count: 1; }
+.iter-3 { animation-iteration-count: 3; }
+.iter-infinite { animation-iteration-count: infinite; }
+
+/* --- DIRECTION --- */
+.dir-normal { animation-direction: normal; }      /* Normal */
+.dir-reverse { animation-direction: reverse; }  /* Invertido */
+.dir-alternate { animation-direction: alternate; }  /* Ida y vuelta */
+.dir-alt-reverse { animation-direction: alternate-reverse; }  /* Vuelta e ida */
+
+/* --- FILL MODE --- */
+.fill-forwards { animation-fill-mode: forwards; }    /* Queda en estado final */
+.fill-backwards { animation-fill-mode: backwards; } /* Muestra estado inicial antes */
+.fill-both { animation-fill-mode: both; }           /* Combina ambos */
+
+/* --- PLAY STATE (Controlar animación) --- */
+.anim-pausar { animation-play-state: paused; }
+.anim-continuar { animation-play-state: running; }
+
+/* --- EJEMPLOS PRÁCTICOS --- */
+
+/* 1. Parpadeo */
+@keyframes parpadear {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.parpadeo {
+  animation: parpadear 1s infinite;
+}
+
+/* 2. Rebote */
+@keyframes rebotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+.rebote {
+  animation: rebotar 0.5s infinite;
+}
+
+/* 3. Rotar */
+@keyframes rotar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.rotar {
+  animation: rotar 2s linear infinite;
+}
+
+/* 4. Deslizar */
+@keyframes deslizar {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+.deslizar {
+  animation: deslizar 3s infinite;
+}
+
+/* 5. Cambiar color */
+@keyframes colorCycle {
+  0% { background: red; }
+  33% { background: green; }
+  66% { background: blue; }
+  100% { background: red; }
+}
+.cambiar-color {
+  animation: colorCycle 3s infinite;
+}
+
+/* 6. Escalar (crecer y achicar) */
+@keyframes escalar {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+.escalar {
+  animation: escalar 1s infinite;
+}
+
+/* 7. Loading spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #ccc;
+  border-top-color: blue;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* 8. Texto que aparece */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.aparecer {
+  animation: aparecer 0.5s ease-out forwards;
+}
+
+/* --- PAUSAR ANIMACIÓN EN HOVER --- */
+.pausable:hover {
+  animation-play-state: paused;      /* Se pausa al hacer hover */
+}
+
+/* --- ANIMACIÓN CON KEYFRAMES AVANZADOS --- */
+@keyframes complejo {
+  0% { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% { 
+    opacity: 0; 
+    transform: translateY(-20px); 
+  }
+}
+.complejo {
+  animation: complejo 2s ease-in-out;
+}
+
+/* ==========================================
+   RESUMEN RÁPIDO
+   ==========================================
+   animation: name duration timing delay count direction fill play-state;
+   
+   name: @keyframes nombre
+   duration: 2s o 2000ms
+   timing: ease, linear, ease-in, ease-out, ease-in-out, steps(n), cubic-bezier()
+   delay: 0s
+   count: 1, 2, 3, infinite
+   direction: normal, reverse, alternate, alternate-reverse
+   fill: none, forwards, backwards, both
+   play-state: running, paused
+   
+   @keyframes nombre { 0% { ... } 100% { ... } }
+   ========================================== */

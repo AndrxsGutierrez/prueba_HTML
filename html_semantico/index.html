@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Metadatos: información técnica para navegadores y SEO -->
+    <meta charset="UTF-8">  <!-- Codificación de caracteres (permite ñ, tildes, emojis) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- Diseño responsive -->
+    <meta name="description" content="Ejemplo completo de HTML semántico">
+    <meta name="keywords" content="html, semantico, aprendizaje">
+    <meta name="author" content="Usuario">
+    
+    <!-- Conexión con CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico">
+    
+    <title>HTML Semántico - Guía Completa</title>
+</head>
+<body>
+    <!-- HEADER: Encabezado principal (título, logo, fecha) -->
+    <header>
+        <h1>Guía Completa de HTML Semántico</h1>
+        <p>Fecha: <time datetime="2026-04-26">26 de abril de 2026</time></p>
+    </header>
+
+    <!-- NAV: Navegación principal (menú del sitio) -->
+    <!-- NOTA: Puede ir dentro o fuera del header. Ambas opciones son válidas en HTML5 -->
+    <nav>
+        <ul>
+            <li><a href="#estructura">Estructura</a></li>
+            <li><a href="#listas">Listas</a></li>
+            <li><a href="#formularios">Formularios</a></li>
+            <li><a href="#multimedia">Multimedia</a></li>
+            <li><a href="#tablas">Tablas</a></li>
+            <li><a href="#texto">Texto</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN: Contenido principal único de la página -->
+    <main>
+        <!-- SECTION: Sección temática (agrupa contenido relacionado) -->
+        <section id="estructura">
+            <h2>Elementos de Estructura</h2>
+            
+            <!-- ARTICLE: Contenido independiente (puede funcionar solo) -->
+            <article>
+                <h3>Artículo 1</h3>
+                <p>Contenido del artículo 1. <strong>Texto importante</strong> y <em>texto enfatizado</em>.</p>
+            </article>
+            
+            <article>
+                <h3>Artículo 2</h3>
+                <p>Contenido del artículo 2.</p>
+            </article>
+        </section>
+
+        <!-- ASIDE: Contenido complementario (barra lateral, info relacionada) -->
+        <aside>
+            <h3>Información Adicional</h3>
+            <p>Contenido relacionado o complementario.</p>
+        </aside>
+
+        <!-- SECTION: Listas -->
+        <section id="listas">
+            <h2>Listas</h2>
+            
+            <h3>Lista Desordenada (ul) con imágenes</h3>
+            <ul>
+                <li>
+                    <img src="https://via.placeholder.com/50" alt="Imagen 1" width="50" height="50">
+                    <span>Elemento con imagen 1</span>
+                </li>
+                <li>
+                    <img src="https://via.placeholder.com/50" alt="Imagen 2" width="50" height="50">
+                    <span>Elemento con imagen 2</span>
+                </li>
+                <li>
+                    <img src="https://via.placeholder.com/50" alt="Imagen 3" width="50" height="50">
+                    <span>Elemento con imagen 3</span>
+                </li>
+            </ul>
+
+            <h3>Lista Ordenada (ol)</h3>
+            <ol>
+                <li value="1">Primer elemento</li>
+                <li value="2">Segundo elemento</li>
+                <li value="3">Tercer elemento</li>
+            </ol>
+
+            <h3>Lista de Descripción (dl, dt, dd)</h3>
+            <dl>
+                <dt>Término 1</dt>
+                <dd>Definición del término 1</dd>
+                <dt>Término 2</dt>
+                <dd>Definición del término 2</dd>
+            </dl>
+        </section>
+
+        <!-- SECTION: Formularios -->
+        <section id="formularios">
+            <h2>Formularios</h2>
+            
+            <form action="#" method="POST">
+                <!-- LABEL: Etiqueta descriptiva del campo (for="id" conecta con input) -->
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ingresa tu nombre"><br><br>
+
+                <!-- INPUT TYPES: diversos tipos de entrada -->
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="correo@ejemplo.com"><br><br>
+
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" name="password"><br><br>
+
+                <label for="telefono">Teléfono:</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="+52 123 456 7890"><br><br>
+
+                <label for="url">URL:</label>
+                <input type="url" id="url" name="url" placeholder="https://ejemplo.com"><br><br>
+
+                <label for="numero">Número:</label>
+                <input type="number" id="numero" name="numero" min="1" max="100" step="1"><br><br>
+
+                <label for="fecha">Fecha:</label>
+                <input type="date" id="fecha" name="fecha"><br><br>
+
+                <label for="hora">Hora:</label>
+                <input type="time" id="hora" name="hora"><br><br>
+
+                <label for="fecha-hora">Fecha y Hora:</label>
+                <input type="datetime-local" id="fecha-hora" name="fecha-hora"><br><br>
+
+                <label for="color">Color:</label>
+                <input type="color" id="color" name="color"><br><br>
+
+                <label for="rango">Rango (0-100):</label>
+                <input type="range" id="rango" name="rango" min="0" max="100" value="50"><br><br>
+
+                <!-- FIELDSET: Grupo de campos relacionados -->
+                <fieldset>
+                    <legend>Checkbox (múltiples)</legend>
+                    <input type="checkbox" id="opcion1" name="opciones" value="1">
+                    <label for="opcion1">Opción 1</label><br>
+                    <input type="checkbox" id="opcion2" name="opciones" value="2">
+                    <label for="opcion2">Opción 2</label><br>
+                    <input type="checkbox" id="opcion3" name="opciones" value="3">
+                    <label for="opcion3">Opción 3</label><br>
+                </fieldset><br>
+
+                <fieldset>
+                    <legend>Radio (única selección)</legend>
+                    <input type="radio" id="radio1" name="seleccion" value="a">
+                    <label for="radio1">Opción A</label><br>
+                    <input type="radio" id="radio2" name="seleccion" value="b">
+                    <label for="radio2">Opción B</label><br>
+                    <input type="radio" id="radio3" name="seleccion" value="c">
+                    <label for="radio3">Opción C</label><br>
+                </fieldset><br>
+
+                <label for="archivo">Subir archivo:</label>
+                <input type="file" id="archivo" name="archivo" accept=".jpg,.png,.pdf"><br><br>
+
+                <!-- HIDDEN: Campo oculto (para enviar datos sin mostrar) -->
+                <input type="hidden" name="token" value="abc123">
+
+                <!-- TEXTAREA: Texto multilínea -->
+                <label for="mensaje">Mensaje:</label><br>
+                <textarea id="mensaje" name="mensaje" rows="4" cols="50" placeholder="Escribe tu mensaje..."></textarea><br><br>
+
+                <!-- SELECT: Lista desplegable -->
+                <label for="pais">País:</label>
+                <select id="pais" name="pais">
+                    <option value="">Selecciona un país</option>
+                    <option value="mx">México</option>
+                    <option value="co" selected>Colombia</option>
+                    <option value="ar">Argentina</option>
+                    <option value="es">España</option>
+                    <option value="cl">Chile</option>
+                </select><br><br>
+
+                <label for="colores">Colores (múltiple):</label><br>
+                <select id="colores" name="colores" multiple size="4">
+                    <option value="rojo">Rojo</option>
+                    <option value="verde">Verde</option>
+                    <option value="azul">Azul</option>
+                    <option value="amarillo">Amarillo</option>
+                </select><br><br>
+
+                <!-- BUTTONS: Diferentes tipos de botones -->
+                <button type="submit">Enviar</button>
+                <button type="reset">Limpiar</button>
+                <button type="button">Botón normal</button>
+                <input type="submit" value="Input submit">
+                <input type="reset" value="Input reset">
+                <input type="button" value="Input button">
+                <input type="image" src="https://via.placeholder.com/100x30" alt="Botón imagen" width="100" height="30">
+            </form>
+        </section>
+
+        <!-- SECTION: Multimedia -->
+        <section id="multimedia">
+            <h2>Multimedia</h2>
+            
+            <h3>Imágenes</h3>
+            <img src="https://via.placeholder.com/300x200" alt="Imagen de ejemplo" width="300" height="200" loading="lazy">
+            
+            <h3>Figure y Figcaption</h3>
+            <figure>
+                <img src="https://via.placeholder.com/250x150" alt="Figura de ejemplo">
+                <figcaption>Esta es una descripción de la imagen</figcaption>
+            </figure>
+            
+            <h3>Audio</h3>
+            <audio controls autoplay loop muted>
+                <source src="audio-ejemplo.mp3" type="audio/mpeg">
+                <source src="audio-ejemplo.ogg" type="audio/ogg">
+                Tu navegador no soporta audio.
+            </audio>
+            
+            <h3>Video</h3>
+            <video controls autoplay loop muted poster="https://via.placeholder.com/320x180" width="320">
+                <source src="video-ejemplo.mp4" type="video/mp4">
+                <source src="video-ejemplo.webm" type="video/webm">
+                Tu navegador no soporta video.
+            </video>
+        </section>
+
+        <!-- SECTION: Tablas -->
+        <section id="tablas">
+            <h2>Tablas</h2>
+            
+            <table border="1">
+                <caption>Tabla de ejemplo con colspan y rowspan</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Encabezado 1</th>
+                        <th scope="col">Encabezado 2</th>
+                        <th scope="col">Encabezado 3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Dato 1</td>
+                        <td colspan="2">Dato con colspan (2 columnas)</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">Dato con rowspan (2 filas)</td>
+                        <td>Dato 2</td>
+                        <td>Dato 3</td>
+                    </tr>
+                    <tr>
+                        <td>Dato 4</td>
+                        <td>Dato 5</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th scope="row">Total</th>
+                        <td colspan="2">5 datos</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <!-- SECTION: Texto -->
+        <section id="texto">
+            <h2>Elementos de Texto</h2>
+            
+            <h1>Encabezado h1</h1>
+            <h2>Encabezado h2</h2>
+            <h3>Encabezado h3</h3>
+            <h4>Encabezado h4</h4>
+            <h5>Encabezado h5</h5>
+            <h6>Encabezado h6</h6>
+            
+            <p>Párrafo normal con <strong>negrita</strong> y <em>cursiva</em>.</p>
+            
+            <blockquote cite="https://ejemplo.com">
+                "Esto es una cita en bloque. Se usa para citas largas."
+            </blockquote>
+            
+            <pre>
+function ejemplo() {
+    console.log("Código preformateado");
+    return true;
+}
+            </pre>
+            
+            <code>Código en línea: var x = 10;</code>
+            
+            <hr>
+            
+            <address>
+                Written by <a href="mailto:autor@ejemplo.com">Autor</a><br>
+                Visit us at:<br>
+                Ejemplo.com<br>
+                Box 564, Disneyland<br>
+                USA
+            </address>
+            
+            <br>
+            <br>
+            <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">Enlace externo a Google</a>
+            <br>
+            <a href="#estructura">Enlace interno a sección</a>
+            <br>
+            <a href="mailto:correo@ejemplo.com">Enlace a correo</a>
+            <br>
+            <a href="tel:+521234567890">Enlace a teléfono</a>
+            <br>
+            <a href="archivo.pdf" download>Descargar archivo</a>
+        </section>
+    </main>
+
+    <!-- FOOTER: Pie de página (copyright, enlaces legales, contacto) -->
+    <footer>
+        <p>&copy; 2026 Guía de HTML Semántico. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
+            
+            <h3>Figure y Figcaption</h3>
+            <figure>
+                <img src="https://via.placeholder.com/250x150" alt="Figura de ejemplo">
+                <figcaption>Esta es una descripción de la imagen</figcaption>
+            </figure>
+            
+            <h3>Audio</h3>
+            <audio controls autoplay loop muted>
+                <source src="audio-ejemplo.mp3" type="audio/mpeg">
+                <source src="audio-ejemplo.ogg" type="audio/ogg">
+                Tu navegador no soporta audio.
+            </audio>
+            
+            <h3>Video</h3>
+            <video controls autoplay loop muted poster="https://via.placeholder.com/320x180" width="320">
+                <source src="video-ejemplo.mp4" type="video/mp4">
+                <source src="video-ejemplo.webm" type="video/webm">
+                Tu navegador no soporta video.
+            </video>
+        </section>
+
+        <!-- SECTION: Tablas -->
+        <section id="tablas">
+            <h2>Tablas</h2>
+            
+            <table border="1">
+                <caption>Tabla de ejemplo con colspan y rowspan</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Encabezado 1</th>
+                        <th scope="col">Encabezado 2</th>
+                        <th scope="col">Encabezado 3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Dato 1</td>
+                        <td colspan="2">Dato con colspan (2 columnas)</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">Dato con rowspan (2 filas)</td>
+                        <td>Dato 2</td>
+                        <td>Dato 3</td>
+                    </tr>
+                    <tr>
+                        <td>Dato 4</td>
+                        <td>Dato 5</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th scope="row">Total</th>
+                        <td colspan="2">5 datos</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <!-- SECTION: Texto -->
+        <section id="texto">
+            <h2>Elementos de Texto</h2>
+            
+            <h1>Encabezado h1</h1>
+            <h2>Encabezado h2</h2>
+            <h3>Encabezado h3</h3>
+            <h4>Encabezado h4</h4>
+            <h5>Encabezado h5</h5>
+            <h6>Encabezado h6</h6>
+            
+            <p>Párrafo normal con <strong>negrita</strong> y <em>cursiva</em>.</p>
+            
+            <blockquote cite="https://ejemplo.com">
+                "Esto es una cita en bloque. Se usa para citas largas."
+            </blockquote>
+            
+            <pre>
+function ejemplo() {
+    console.log("Código preformateado");
+    return true;
+}
+            </pre>
+            
+            <code>Código en línea: var x = 10;</code>
+            
+            <hr>
+            
+            <address>
+                Written by <a href="mailto:autor@ejemplo.com">Autor</a><br>
+                Visit us at:<br>
+                Ejemplo.com<br>
+                Box 564, Disneyland<br>
+                USA
+            </address>
+            
+            <br>
+            <br>
+            <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">Enlace externo a Google</a>
+            <br>
+            <a href="#estructura">Enlace interno a sección</a>
+            <br>
+            <a href="mailto:correo@ejemplo.com">Enlace a correo</a>
+            <br>
+            <a href="tel:+521234567890">Enlace a teléfono</a>
+            <br>
+            <a href="archivo.pdf" download>Descargar archivo</a>
+        </section>
+    </main>
+
+    <!-- FOOTER: Pie de página -->
+    <footer>
+        <p>&copy; 2026 Guía de HTML Semántico. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

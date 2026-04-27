@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animaciones CSS - Ejemplos Visuales</title>
+  <style>
+    /* Estilos generales */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+    h1 { text-align: center; color: #333; margin-bottom: 30px; }
+    h2 { color: #2c3e50; margin: 30px 0 15px; border-bottom: 2px solid #9b59b6; padding-bottom: 5px; }
+    h3 { color: #555; margin: 20px 0 10px; font-size: 1.1em; }
+    
+    .ejemplo {
+      background: white;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .demo-box {
+      width: 80px;
+      height: 80px;
+      background: #9b59b6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      border-radius: 8px;
+      margin: 10px;
+    }
+    
+    code {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    
+    /* Animaciones */
+    @keyframes parpadear {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .anim-parpadeo { animation: parpadear 1s infinite; }
+    
+    @keyframes rebotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    .anim-rebote { animation: rebotar 0.5s infinite; }
+    
+    @keyframes rotar {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .anim-rotar { animation: rotar 2s linear infinite; }
+    
+    @keyframes deslizar {
+      0% { transform: translateX(-50px); }
+      50% { transform: translateX(50px); }
+      100% { transform: translateX(-50px); }
+    }
+    .anim-deslizar { animation: deslizar 2s infinite ease-in-out; }
+    
+    @keyframes colorCycle {
+      0% { background: #e74c3c; }
+      33% { background: #27ae60; }
+      66% { background: #3498db; }
+      100% { background: #e74c3c; }
+    }
+    .anim-color { animation: colorCycle 3s infinite; }
+    
+    @keyframes escalar {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    .anim-escalar { animation: escalar 1s infinite; }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #ddd;
+      border-top: 4px solid #9b59b6;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-aparecer { animation: aparecer 0.6s ease-out forwards; }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .anim-pulse { animation: pulse 2s infinite; }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+    .anim-shake { animation: shake 0.5s infinite; }
+    
+    /* Iteration */
+    .anim-once { animation: rotar 2s linear 1; }
+    .anim-3times { animation: rotar 2s linear 3; }
+    
+    /* Direction */
+    .anim-alternate { animation: rebotar 0.5s infinite alternate; }
+    
+    /* Fill mode */
+    .anim-fill { 
+      animation: aparecer 0.6s ease-out forwards; 
+      opacity: 0;
+    }
+    
+    /* Pausable */
+    .pausable:hover { animation-play-state: paused; }
+    
+    /* Timing functions */
+    .timing-ease { animation-timing-function: ease; }
+    .timing-linear { animation-timing-function: linear; }
+    .timing-steps { animation-timing-function: steps(4); }
+  </style>
+</head>
+<body>
+  <h1>🎬 Animaciones CSS - Guía Visual</h1>
+
+  <h2>1. Sintaxis de @keyframes</h2>
+  <div class="ejemplo">
+    <pre style="background:#2c3e50; color:#ecf0f1; padding:15px; border-radius:5px; overflow-x:auto;"><code>@keyframes nombre {
+  from { estado-inicial }
+  to { estado-final }
+}
+
+@keyframes nombre2 {
+  0% { ... }
+  50% { ... }
+  100% { ... }
+}</code></pre>
+  </div>
+
+  <h2>2. Aplicar Animación</h2>
+  <div class="ejemplo">
+    <p><code>animation: name duration timing delay count direction fill;</code></p>
+  </div>
+
+  <h2>3. Ejemplos Básicos</h2>
+  <div class="ejemplo">
+    <h3>Parpadeo</h3>
+    <div class="demo-box anim-parpadeo">Parpadeo</div>
+    <p><code>animation: parpadear 1s infinite;</code></p>
+    
+    <h3>Rebote</h3>
+    <div class="demo-box anim-rebote">Rebote</div>
+    <p><code>animation: rebotar 0.5s infinite;</code></p>
+    
+    <h3>Rotar</h3>
+    <div class="demo-box anim-rotar">Rotar</div>
+    <p><code>animation: rotar 2s linear infinite;</code></p>
+    
+    <h3>Deslizar</h3>
+    <div class="demo-box anim-deslizar">Deslizar</div>
+    <p><code>animation: deslizar 2s infinite ease-in-out;</code></p>
+    
+    <h3>Cambiar Color</h3>
+    <div class="demo-box anim-color">Color</div>
+    <p><code>animation: colorCycle 3s infinite;</code></p>
+    
+    <h3>Escalar</h3>
+    <div class="demo-box anim-escalar">Escalar</div>
+    <p><code>animation: escalar 1s infinite;</code></p>
+  </div>
+
+  <h2>4. Spinner de Carga</h2>
+  <div class="ejemplo">
+    <div class="spinner"></div>
+    <p><code>animation: spin 1s linear infinite;</code></p>
+  </div>
+
+  <h2>5. Appearing Animation</h2>
+  <div class="ejemplo">
+    <div class="demo-box anim-aparecer" style="width:150px;">Aparezco</div>
+    <p><code>animation: aparecer 0.6s ease-out forwards;</code></p>
+  </div>
+
+  <h2>6. Iteration Count</h2>
+  <div class="ejemplo">
+    <div class="demo-box anim-once" style="display:inline-block; margin-right:10px;">1 vez</div>
+    <div class="demo-box anim-3times" style="display:inline-block;">3 veces</div>
+    <p><code>animation-iteration-count: 1 | 3 | infinite;</code></p>
+  </div>
+
+  <h2>7. Direction</h2>
+  <div class="ejemplo">
+    <div class="demo-box anim-alternate">Alternate</div>
+    <p><code>animation-direction: normal | reverse | alternate | alternate-reverse;</code></p>
+  </div>
+
+  <h2>8. Fill Mode</h2>
+  <div class="ejemplo">
+    <div class="demo-box anim-fill" style="opacity:0;">Con forwards</div>
+    <p><code>animation-fill-mode: forwards | backwards | both;</code></p>
+  </div>
+
+  <h2>9. Pausar en Hover</h2>
+  <div class="ejemplo">
+    <div class="demo-box anim-rotar pausable">Pausame</div>
+    <p><code>.pausable:hover { animation-play-state: paused; }</code></p>
+  </div>
+
+  <h2>10. Timing Functions</h2>
+  <div class="ejemplo">
+    <div class="demo-box anim-rebote timing-ease" style="display:inline-block; margin-right:10px;">ease</div>
+    <div class="demo-box anim-rebote timing-linear" style="display:inline-block; margin-right:10px;">linear</div>
+    <div class="demo-box anim-rebote timing-steps" style="display:inline-block;">steps(4)</div>
+  </div>
+
+  <h2>📋 Resumen</h2>
+  <div class="ejemplo">
+    <table style="width:100%; border-collapse:collapse;">
+      <tr style="background:#9b59b6; color:white;">
+        <th style="padding:10px; text-align:left;">Propiedad</th>
+        <th style="padding:10px; text-align:left;">Descripción</th>
+        <th style="padding:10px; text-align:left;">Valores</th>
+      </tr>
+      <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:10px;"><code>animation-name</code></td>
+        <td style="padding:10px;">Nombre del @keyframes</td>
+        <td style="padding:10px;">nombre</td>
+      </tr>
+      <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:10px;"><code>animation-duration</code></td>
+        <td style="padding:10px;">Tiempo total</td>
+        <td style="padding:10px;">2s, 500ms</td>
+      </tr>
+      <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:10px;"><code>animation-timing-function</code></td>
+        <td style="padding:10px;">Curva de velocidad</td>
+        <td style="padding:10px;">ease, linear, cubic-bezier()</td>
+      </tr>
+      <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:10px;"><code>animation-delay</code></td>
+        <td style="padding:10px;">Retraso</td>
+        <td style="padding:10px;">0s, 1s</td>
+      </tr>
+      <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:10px;"><code>animation-iteration-count</code></td>
+        <td style="padding:10px;">Repeticiones</td>
+        <td style="padding:10px;">1, 3, infinite</td>
+      </tr>
+      <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:10px;"><code>animation-direction</code></td>
+        <td style="padding:10px;">Dirección</td>
+        <td style="padding:10px;">normal, reverse, alternate</td>
+      </tr>
+      <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:10px;"><code>animation-fill-mode</code></td>
+        <td style="padding:10px;">Estado inicial/final</td>
+        <td style="padding:10px;">forwards, backwards, both</td>
+      </tr>
+      <tr>
+        <td style="padding:10px;"><code>animation-play-state</code></td>
+        <td style="padding:10px;">Control</td>
+        <td style="padding:10px;">running, paused</td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>
